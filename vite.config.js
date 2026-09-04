@@ -22,9 +22,10 @@ export default defineConfig({
         host: '0.0.0.0',
         port: 5173,
         strictPort: true,
-        origin: process.env.DDEV_PRIMARY_URL
-            ? `${process.env.DDEV_PRIMARY_URL.replace(/:\d+$/, '')}:5173`
-            : undefined,
+          origin: process.env.KNECHT_DEV_SERVER_URL
+              ?? (process.env.DDEV_PRIMARY_URL
+                  ? `${process.env.DDEV_PRIMARY_URL.replace(/:\d+$/, '')}:5173`
+                  : undefined),
         allowedHosts: true,
         cors: {
             origin: /https?:\/\/([A-Za-z0-9\-\.]+)?(localhost|\.local|\.test|\.site)(?::\d+)?$/,
